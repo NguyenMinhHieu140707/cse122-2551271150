@@ -1,0 +1,77 @@
+/* ============================================================
+   Hành trình Trung Hoa — Công ty Du lịch Hoàn Mỹ
+   Bài ex02 — CSS ngoại tuyến (css/style.css)
+   ============================================================ */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #ececec;
+  font-family: "Times New Roman", Times, Georgia, serif;
+  line-height: 1.7;
+  padding: 40px 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Khung nội dung: nền vàng mù tạt chuyển sắc #C9A227 -> #A8861B, chữ trắng */
+.tour-frame {
+  max-width: 800px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #C9A227 0%, #A8861B 100%);
+  color: #FFFFFF;
+  padding: 30px 40px 36px;
+  border-radius: 6px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .18);
+  overflow: hidden; /* tạo khối chứa ảnh nổi bên phải */
+}
+
+/* Tiêu đề: căn giữa, bóng đổ nhẹ */
+.tour-title {
+  text-align: center;
+  color: #FFFFFF;
+  font-size: 1.7rem;
+  font-weight: bold;
+  line-height: 1.35;
+  margin-bottom: 22px;
+  text-shadow: 0 2px 4px rgba(60, 40, 0, .45);
+}
+
+/* Ảnh Vạn Lý Trường Thành: nổi bên phải, viền trắng, chừa lề trái & dưới */
+.wall-photo {
+  float: right;
+  width: 220px;
+  max-width: 42%;
+  height: auto;
+  display: block;
+  border: 5px solid #FFFFFF;
+  margin: 4px 0 16px 26px;
+}
+
+/* Đoạn văn: chữ trắng, căn đều hai lề */
+.tour-frame p {
+  color: #FFFFFF;
+  text-align: justify;
+  font-size: 1.05rem;
+  margin-bottom: 16px;
+}
+
+.tour-frame p:last-child {
+  margin-bottom: 0;
+}
+
+/* Màn hình nhỏ: ảnh xuống hàng, không còn nổi */
+@media (max-width: 600px) {
+  body { padding: 24px 12px; }
+  .tour-frame { padding: 24px 22px 28px; }
+  .tour-title { font-size: 1.4rem; }
+  .wall-photo {
+    float: none;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 0 18px;
+  }
+}
