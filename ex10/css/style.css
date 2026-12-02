@@ -1,1 +1,150 @@
+<style>
+      * {
+        box-sizing: border-box;
+      }
 
+      body {
+        margin: 0;
+        padding: 26px 10px;
+        background: #f1f5f9;
+        color: #1f2937;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 15px;
+      }
+
+      .the-form {
+        width: 100%;
+        max-width: 720px;
+        margin: 0 auto;
+        overflow: hidden;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+      }
+
+      .dau-form {
+        padding: 20px 28px;
+        background: #0f766e;
+        color: #fff;
+      }
+
+      .dau-form h1 {
+        margin: 0 0 2px;
+        font-size: 24px;
+      }
+
+      .dau-form p {
+        margin: 0;
+      }
+
+      .noi-dung-form {
+        padding: 24px 28px 26px;
+      }
+
+      .dong-2-cot {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-bottom: 14px;
+      }
+
+      .truong label {
+        display: block;
+        margin-bottom: 5px;
+        color: #334155;
+        font-weight: bold;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      input[type="tel"],
+      select,
+      textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 7px;
+        background: #fff;
+        color: #111827;
+        font: inherit;
+      }
+
+      textarea {
+        min-height: 96px;
+        resize: vertical;
+      }
+
+      .dong-noi-dung {
+        margin-bottom: 12px;
+      }
+
+      .dong-dong-y {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        align-items: center;
+        margin: 14px 0 18px;
+      }
+
+      .dong-dong-y input {
+        justify-self: center;
+        width: 16px;
+        height: 16px;
+        margin: 0;
+      }
+
+      .dong-dong-y label {
+        max-width: 190px;
+        color: #334155;
+      }
+
+      .cac-nut {
+        display: flex;
+        gap: 10px;
+      }
+
+      button {
+        padding: 11px 22px;
+        border: 0;
+        border-radius: 7px;
+        font: inherit;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      .nut-gui {
+        background: #0f766e;
+        color: #fff;
+      }
+
+      .nut-lam-lai {
+        background: #e2e8f0;
+        color: #334155;
+      }
+
+      @media (max-width: 540px) {
+        body {
+          padding: 14px 10px;
+        }
+
+        .dau-form,
+        .noi-dung-form {
+          padding-right: 18px;
+          padding-left: 18px;
+        }
+
+        .dong-2-cot {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+
+        .dong-dong-y {
+          grid-template-columns: auto 1fr;
+          gap: 10px;
+        }
+
+        .dong-dong-y input {
+          justify-self: start;
+        }
+      }
+    </style>
