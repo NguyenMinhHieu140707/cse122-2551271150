@@ -1,1 +1,149 @@
+<style>
+      * {
+        box-sizing: border-box;
+      }
 
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        color: #222;
+        background: #fff;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 13px;
+      }
+
+      .tieu-de-trang {
+        margin: 0;
+        padding: 8px 14px;
+        border-bottom: 2px solid #1668c1;
+        color: #1668c1;
+        font-size: 20px;
+      }
+
+      .bo-cuc {
+        display: grid;
+        grid-template-columns: 150px minmax(0, 1fr);
+        min-height: calc(100vh - 43px);
+      }
+
+      nav {
+        padding: 12px;
+        border-right: 1px solid #dce8f5;
+        background: #f5faff;
+      }
+
+      .nhan-menu {
+        margin: 0 0 8px;
+        color: #777;
+        font-size: 10px;
+        font-weight: bold;
+        letter-spacing: 0.4px;
+      }
+
+      nav a {
+        display: block;
+        margin: 0 0 6px;
+        color: #1668c1;
+        text-decoration: none;
+      }
+
+      nav a:hover,
+      nav a:focus,
+      .ve-dau-trang:hover {
+        text-decoration: underline;
+      }
+
+      main {
+        min-width: 0;
+        padding: 18px 15px;
+      }
+
+      .chuyen-muc {
+        margin: 0 0 12px;
+        scroll-margin-top: 12px;
+      }
+
+      .chuyen-muc h2 {
+        margin: 0 0 6px;
+        padding: 4px 9px;
+        border-radius: 3px;
+        background: #1668c1;
+        color: #fff;
+        font-size: 13px;
+        font-weight: normal;
+      }
+
+      .bai-viet {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 140px;
+        gap: 14px;
+        min-height: 132px;
+        padding: 8px 0 12px;
+        border-bottom: 1px dotted #dce8f5;
+      }
+
+      .bai-viet h3 {
+        margin: 0 0 3px;
+        color: #1668c1;
+        font-size: 12px;
+      }
+
+      .bai-viet p {
+        margin: 0;
+        line-height: 1.45;
+      }
+
+      .bai-viet img {
+        display: block;
+        width: 140px;
+        height: 100px;
+        object-fit: contain;
+      }
+
+      .ve-dau-trang {
+        display: inline-block;
+        margin-top: 8px;
+        color: #1668c1;
+        text-decoration: none;
+      }
+
+      .chua-co-bai {
+        margin: 10px 0;
+        color: #555;
+      }
+
+      @media (max-width: 620px) {
+        .bo-cuc {
+          grid-template-columns: 1fr;
+        }
+
+        nav {
+          border-right: 0;
+          border-bottom: 1px solid #dce8f5;
+        }
+
+        nav a {
+          display: inline-block;
+          margin: 0 12px 4px 0;
+        }
+
+        main {
+          padding: 14px 12px;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .bai-viet {
+          grid-template-columns: minmax(0, 1fr) 100px;
+          gap: 8px;
+        }
+
+        .bai-viet img {
+          width: 100px;
+          height: 85px;
+        }
+      }
+    </style>
