@@ -1,1 +1,96 @@
+* {
+  box-sizing: border-box;
+}
 
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 32px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #7ec8e3, #0a5c8a);
+  color: #17212b;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.7;
+}
+
+main {
+  width: 100%;
+}
+
+.bai-viet {
+  width: min(100%, 820px);
+  margin: 0 auto;
+  padding: 28px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 12px 32px rgba(0, 35, 60, 0.28);
+}
+
+.bai-viet h1 {
+  margin: 0 0 18px;
+  color: #0b3d5c;
+  font-size: clamp(1.6rem, 4vw, 2rem);
+  line-height: 1.3;
+  text-align: center;
+}
+
+.sapo {
+  margin: 0 0 18px;
+  padding: 14px 18px;
+  border-radius: 6px;
+  background: #0b3d5c;
+  color: #fff;
+  font-style: italic;
+}
+
+.noi-dung {
+  display: flow-root;
+}
+
+.anh-vinh-ha-long {
+  float: right;
+  width: min(34%, 260px);
+  height: auto;
+  margin: 2px 0 14px 18px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.than-bai {
+  margin: 0 0 14px;
+  text-align: justify;
+}
+
+.than-bai:last-child {
+  margin-bottom: 0;
+}
+
+.than-bai::first-letter {
+  float: left;
+  padding: 0.1rem 0.4rem 0 0;
+  color: #0b3d5c;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 0.85;
+}
+
+@media (max-width: 560px) {
+  body {
+    padding: 20px 12px;
+  }
+
+  .bai-viet {
+    padding: 22px 18px;
+  }
+
+  .anh-vinh-ha-long {
+    float: none;
+    display: block;
+    width: 100%;
+    max-height: 260px;
+    margin: 0 0 16px;
+  }
+}
