@@ -1,0 +1,138 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 28px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: #f5f7f8;
+  font-family: Arial, sans-serif;
+}
+
+.calendar-app {
+  width: min(100%, 420px);
+  padding: 18px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.1);
+}
+
+.calendar {
+  min-height: 118px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.calendar p {
+  margin: 0;
+}
+
+.calendar-year {
+  color: #c62828;
+  font-size: 14px;
+}
+
+.calendar-month,
+.calendar-weekday {
+  color: #1565c0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+}
+
+.calendar-day {
+  color: #c62828;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.greeting {
+  margin: 11px 0;
+  color: #c62828;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  font-style: italic;
+  text-align: center;
+}
+
+.date-form {
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 8px;
+  border: 2px solid #1565c0;
+  border-radius: 7px;
+}
+
+.date-form label {
+  min-width: 0;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+}
+
+.date-form input {
+  width: 100%;
+  max-width: 68px;
+  padding: 3px 5px;
+  border: 1px solid #d6d6d6;
+  border-radius: 4px;
+  font: inherit;
+  text-align: center;
+}
+
+.date-form button {
+  min-height: 38px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 4px;
+  background: #546e7a;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+}
+
+.date-form button:hover {
+  background: #455a64;
+}
+
+.date-form button:focus-visible,
+.date-form input:focus-visible {
+  outline: 2px solid #c62828;
+  outline-offset: 2px;
+}
+
+@media (max-width: 360px) {
+  .calendar-app {
+    padding: 12px;
+  }
+
+  .date-form {
+    gap: 5px;
+    padding: 8px 5px;
+  }
+
+  .date-form label {
+    font-size: 12px;
+  }
+
+  .date-form button {
+    padding: 5px 8px;
+    font-size: 13px;
+  }
+}

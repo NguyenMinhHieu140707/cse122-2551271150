@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>In lịch vạn niên</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="calendar-app">
+      <section class="calendar" aria-label="Lịch vạn niên">
+        <p class="calendar-year" id="calendar-year">2026</p>
+        <p class="calendar-month" id="calendar-month">Tháng 12</p>
+        <p class="calendar-day" id="calendar-day">24</p>
+        <p class="calendar-weekday" id="calendar-weekday">Thứ năm</p>
+      </section>
+
+      <p class="greeting" id="greeting" aria-live="polite"></p>
+
+      <form class="date-form" id="date-form">
+        <label>
+          <span>Ngày</span>
+          <input
+            id="day-input"
+            name="day"
+            type="number"
+            min="1"
+            max="31"
+            step="1"
+            value="24"
+            required
+          />
+        </label>
+        <label>
+          <span>Tháng</span>
+          <input
+            id="month-input"
+            name="month"
+            type="number"
+            min="1"
+            max="12"
+            step="1"
+            value="12"
+            required
+          />
+        </label>
+        <label>
+          <span>Năm</span>
+          <input
+            id="year-input"
+            name="year"
+            type="number"
+            min="1"
+            max="9999"
+            step="1"
+            value="2026"
+            required
+          />
+        </label>
+        <button type="submit">In lịch</button>
+      </form>
+    </main>
+    <script src="js/scipt.js"></script>
+  </body>
+</html>
