@@ -1,0 +1,99 @@
+/* ===== 1. Bien CSS & nen trang ===== */
+:root {
+  --nen-trang: #f1f0f5;
+  --nen-dong-ho: #000000;
+  --xanh-led: #63e37c;
+  --do-loi-chao: #b3261e;
+  --card-trang: #ffffff;
+  --kich-thuoc-so: 96px;
+  --le-ch-giua: 6px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 32px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--nen-trang);
+  font-family: "Arial", "Helvetica", sans-serif;
+}
+
+.bai-13 {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  width: 620px;
+  max-width: 100%;
+}
+
+/* ===== 2. Khung dong ho nen den ===== */
+.dong-ho {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--le-ch-giua);
+  padding: 26px 22px;
+  border: 3px solid var(--xanh-led);
+  border-radius: 28px;
+  background: var(--nen-dong-ho);
+  box-shadow:
+    0 0 22px rgba(99, 227, 124, 0.28) inset,
+    0 10px 26px rgba(0, 0, 0, 0.18);
+}
+
+.dong-ho .chu-so {
+  display: block;
+  height: var(--kich-thuoc-so);
+  width: auto;
+}
+
+/* ===== 3. Dau hai cham nhap nhay ===== */
+@keyframes nhap-nhay {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.08;
+  }
+}
+
+.dong-ho .hai-cham {
+  display: block;
+  height: var(--kich-thuoc-so);
+  width: auto;
+  animation: nhap-nhay 1s steps(1, end) infinite;
+}
+
+/* ===== 4. Loi chao ===== */
+.loi-chao {
+  margin: 0;
+  padding: 26px 18px;
+  border-radius: 22px;
+  background: var(--card-trang);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  color: var(--do-loi-chao);
+  font-family: "Times New Roman", "Times", serif;
+  font-size: 58px;
+  line-height: 1.1;
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  :root {
+    --kich-thuoc-so: 58px;
+    --le-ch-giua: 4px;
+  }
+
+  .loi-chao {
+    font-size: 38px;
+    padding: 20px 12px;
+  }
+}
