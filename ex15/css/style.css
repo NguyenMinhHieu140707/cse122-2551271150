@@ -1,1 +1,130 @@
+:root {
+  --nen-trang: #05080f;
+  --vo-may-tinh: #111827;
+  --nen-man-hinh: #022c22;
+  --chu-led: #4ade80;
+  --nut-so: #25313f;
+  --nut-toan-tu: #0d6efd;
+  --nut-xoa: #dc2626;
+  --nut-bang: #16a34a;
+  --rong-vo: 320px;
+  --bo-goc-vo: 16px;
+  --chu-ket-qua: 34px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--nen-trang);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+/* Vỏ máy tính: rộng 320px, nền #111827, bo góc 16px, đổ bóng sâu */
+.may-tinh {
+  width: var(--rong-vo);
+  flex: 0 0 auto;
+  padding: 18px;
+  background: var(--vo-may-tinh);
+  border-radius: var(--bo-goc-vo);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* Màn hình: nền xanh rêu tối, chữ xanh lá sáng, monospace, căn phải */
+.man-hinh {
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  background: var(--nen-man-hinh);
+  border-radius: 10px;
+  color: var(--chu-led);
+  font-family: "Consolas", "Courier New", monospace;
+  text-align: right;
+}
+
+.phep-tinh {
+  margin: 0;
+  min-height: 22px;
+  font-size: 15px;
+  opacity: 0.72;
+  overflow-wrap: anywhere;
+}
+
+.ket-qua {
+  margin: 4px 0 0;
+  min-height: 40px;
+  font-size: var(--chu-ket-qua);
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+/* Bàn phím: lưới 4 cột × 5 hàng */
+.ban-phim {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.nut {
+  height: 52px;
+  border: none;
+  border-radius: 12px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    filter 0.15s ease,
+    transform 0.06s ease;
+}
+
+.nut:hover {
+  filter: brightness(1.2);
+}
+
+.nut:active {
+  transform: scale(0.93);
+}
+
+.nut:focus-visible {
+  outline: 2px solid var(--chu-led);
+  outline-offset: 2px;
+}
+
+/* Nút số 0–9 và dấu . : nền xám xanh */
+.nut-so {
+  background: var(--nut-so);
+}
+
+/* Nút phép tính + − × ÷ % ( ) : nền xanh dương */
+.nut-toan-tu {
+  background: var(--nut-toan-tu);
+}
+
+/* Nút C xóa sạch : nền đỏ */
+.nut-xoa {
+  background: var(--nut-xoa);
+}
+
+/* Nút = tính kết quả : nền xanh lá */
+.nut-bang {
+  background: var(--nut-bang);
+}
+
+/* Nút 0 kéo dài hai cột */
+.nut-dai {
+  grid-column: span 2;
+}
+
+/* Dấu chấm thập phân quá nhỏ ở cỡ chữ nút nên phóng to riêng */
+.nut[data-so="."] {
+  font-size: 30px;
+}
 
