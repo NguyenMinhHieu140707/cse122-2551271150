@@ -1,6 +1,6 @@
 const QUY_TAC_EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
 
-// Mỗi trường trả về null nếu hợp lệ, hoặc dòng báo lỗi cụ thể nếu không.
+
 const QUY_DINH = {
   "ho-ten": {
     kiemTra: function (giaTri) {
