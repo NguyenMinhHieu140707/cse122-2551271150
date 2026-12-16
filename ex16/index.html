@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bài 16 - Danh sách việc cần làm</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <article class="ung-dung">
+      <header>
+        <h1>Danh sách việc cần làm</h1>
+        <p class="mo-ta">
+          Thêm việc mới, đánh dấu hoàn thành hoặc xoá — tất cả bằng JavaScript.
+        </p>
+      </header>
+
+      <form class="thanh-nhap" id="thanh-nhap">
+        <input
+          type="text"
+          id="ieu-nhap"
+          placeholder="Nhập việc mới..."
+          autocomplete="off"
+        />
+        <button type="submit" class="nut-them">Thêm</button>
+      </form>
+
+      <ul class="danh-sach" id="danh-sach">
+        <li class="done">
+          <span class="o-kiem"></span>
+          <span class="ten-viec">Đọc chương HTML5 cơ bản</span>
+          <button type="button" class="nut-xoa">Xoá</button>
+        </li>
+        <li>
+          <span class="o-kiem"></span>
+          <span class="ten-viec">Làm bài tập CSS Grid</span>
+          <button type="button" class="nut-xoa">Xoá</button>
+        </li>
+        <li>
+          <span class="o-kiem"></span>
+          <span class="ten-viec">Quay video OBS nộp bài</span>
+          <button type="button" class="nut-xoa">Xoá</button>
+        </li>
+      </ul>
+
+      <footer class="chan-trang">
+        <p id="thong-ke">Còn 2 việc chưa hoàn thành</p>
+      </footer>
+    </article>
+    <script src="js/script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,198 @@
+/* ===== 1. Bien CSS & nen trang ===== */
+:root {
+  --nen-trang: #eef1fb;
+  --tim: #6d28d9;
+  --tim-tham: #5b21b6;
+  --vien-nho: #e5e7eb;
+  --card-trang: #ffffff;
+  --chu-sang: #1f2937;
+  --chu-xam: #9ca3af;
+  --hong-nut: #fde2e2;
+  --do-xoa: #b91c1c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 40px 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background: var(--nen-trang);
+  font-family: "Arial", "Helvetica", sans-serif;
+}
+
+/* ===== 2. Khung ứng dụng ===== */
+.ung-dung {
+  width: 600px;
+  max-width: 100%;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== 3. Thanh tiêu đề ===== */
+header {
+  background: #6d28d9;
+  color: #ffffff;
+  padding: 18px 24px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 27px;
+  letter-spacing: 0.2px;
+}
+
+header .mo-ta {
+  margin: 6px 0 0;
+  font-size: 16px;
+  opacity: 0.88;
+}
+
+/* ===== 4. Thanh nhập liệu (dùng <form> nên Enter cũng thêm được việc) ===== */
+.thanh-nhap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 24px;
+  border-bottom: 1px solid var(--vien-nho);
+}
+
+#ieu-nhap {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 16px;
+  font-size: 17px;
+  color: var(--chu-sang);
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+#ieu-nhap::placeholder {
+  color: var(--chu-xam);
+}
+
+#ieu-nhap:focus {
+  outline: none;
+  border-color: var(--tim);
+  box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.15);
+}
+
+.nut-them {
+  background: #6d28d9;
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: bold;
+  padding: 12px 26px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.nut-them:hover {
+  background: var(--tim-tham);
+}
+
+/* ===== 5. Danh sách công việc ===== */
+.danh-sach {
+  list-style: none;
+  margin: 0;
+  padding: 6px 24px;
+}
+
+.danh-sach li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 0;
+  border-bottom: 1px dashed #ede9fe;
+  cursor: pointer;
+}
+
+.danh-sach li:last-child {
+  border-bottom: none;
+}
+
+.o-kiem {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  background: #ffffff;
+  border: 2px solid var(--tim);
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.ten-viec {
+  flex: 1;
+  font-size: 18px;
+  color: var(--chu-sang);
+  transition: color 0.2s;
+}
+
+/* Trạng thái hoàn thành: ô vuông tô tím, tên việc gạch ngang & hoá xám */
+.danh-sach li.done .o-kiem {
+  background: #6d28d9;
+}
+
+.danh-sach li.done .ten-viec {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+
+/* ===== 6. Nút Xoá ===== */
+.nut-xoa {
+  background: #fde2e2;
+  color: #b91c1c;
+  font-size: 15px;
+  padding: 5px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.nut-xoa:hover {
+  background: #fbcaca;
+}
+
+/* ===== 7. Chân danh sách: dòng thống kê ===== */
+.chan-trang {
+  padding: 16px 24px;
+  border-top: 1px solid var(--vien-nho);
+}
+
+.chan-trang p {
+  margin: 0;
+  font-size: 16px;
+  color: #6b7280;
+}
+
+/* ===== 8. Màn hình hẹp ===== */
+@media (max-width: 560px) {
+  body {
+    padding: 20px 12px;
+  }
+  header h1 {
+    font-size: 22px;
+  }
+  .thanh-nhap {
+    padding: 18px 16px;
+  }
+  .danh-sach,
+  .chan-trang {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
