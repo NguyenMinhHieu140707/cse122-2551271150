@@ -1,0 +1,118 @@
+/* ===== 1. Bien CSS & nen trang ===== */
+:root {
+  --nen-trang: #fff7ed; /* nền kem cam của trang */
+  --card-trang: #ffffff; /* nền khung biểu mẫu */
+  --vien-khung: #fed7aa; /* viền khung đăng ký */
+  --cam-nut: #c2410c; /* màu nút và tiêu đề */
+  --xanh-ok: #16a34a; /* trạng thái hợp lệ */
+  --do-loi: #dc2626; /* trạng thái có lỗi */
+  --nen-loi: #fef2f2; /* nền ô đang sai */
+  --chu-nhan: #334155; /* màu label */
+  --chu-phu: #64748b; /* màu mô tả phụ */
+  --vien-o-vao: #cbd5e1; /* viền ô chưa kiểm tra */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 40px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: var(--nen-trang);
+  font-family: "Segoe UI", "Arial", "Helvetica", sans-serif;
+}
+
+/* ===== 2. Khung biểu mẫu ===== */
+.the-dk {
+  width: 560px;
+  max-width: 100%;
+  padding: 32px;
+  background: var(--card-trang);
+  border: 1px solid var(--vien-khung);
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(194, 65, 12, 0.08);
+}
+
+.the-dk h1 {
+  margin: 0;
+  font-size: 28px;
+  color: var(--cam-nut);
+}
+
+.the-dk .mo-dau {
+  margin: 6px 0 26px;
+  font-size: 15px;
+  color: var(--chu-phu);
+}
+
+/* ===== 3. Nhan va o nhap ===== */
+.the-dk label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--chu-nhan);
+}
+
+.the-dk input {
+  width: 100%;
+  padding: 13px 16px;
+  font-size: 16px;
+  color: #0f172a;
+  background: var(--card-trang);
+  border: 2px solid var(--vien-o-vao);
+  border-radius: 10px;
+  outline: none;
+}
+
+.the-dk input::placeholder {
+  color: #94a3b8;
+}
+
+/* ===== 4. Hai trang thai hop le / loi ===== */
+.the-dk input.ok {
+  border: 2px solid var(--xanh-ok);
+  background: var(--card-trang);
+}
+
+.the-dk input.loi {
+  border: 2px solid var(--do-loi);
+  background: var(--nen-loi);
+}
+
+.tb {
+  min-height: 22px;
+  margin: 6px 0 18px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.tb.ok {
+  color: var(--xanh-ok);
+}
+
+.tb.loi {
+  color: var(--do-loi);
+}
+
+/* ===== 5. Nut Dang ky ===== */
+.the-dk button {
+  width: 100%;
+  padding: 15px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--cam-nut);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.the-dk button:hover {
+  background: #9a3412;
+}
