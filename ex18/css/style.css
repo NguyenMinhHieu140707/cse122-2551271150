@@ -1,1 +1,63 @@
+body {
+  font-family: "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.7;
+  background-color: #fffdf5;
+  padding: 30px;
+}
+
+h1 {
+  color: #e65100;
+  font-size: 30px;
+
+}
+
+h1 span {
+  display: block;
+  font-size: 0.6em;
+  font-weight: 400;
+}
+
+.cot-bai {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  max-width: 790px;
+}
+
+
+.cot-bai p:first-of-type::first-letter {
+  color: #e65100;
+  font-size: 3rem;
+}
+
+
+
+.cot-bai img {
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+aside {
+  border: 2px solid #2e7d32;
+  border-radius: 14px;
+  background-color: #f4fbf4;
+  padding: 10px 30px 20px;
+  margin-top: 30px;
+}
+
+
+aside h2 {
+  color: #2e7d32;
+  font-style: italic;
+}
+
+aside ul {
+  column-count: 2;
+}
+
+
+aside li {
+  line-height: 2;
+}
 
