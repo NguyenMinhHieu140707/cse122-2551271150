@@ -1,1 +1,53 @@
+body {
+  font-family: "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.7;
+  padding: 30px;
+}
 
+
+.cot-bai {
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.cot-trai {
+  width: 300px;
+  flex: none;
+}
+
+.cot-trai img {
+  width: 300px;
+  border-radius: 8px;
+  box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.4);
+
+}
+
+
+.cot-phai {
+  flex: 1;
+}
+
+h1 {
+  color: #c9a227;
+  font-size: 28px;
+  text-shadow: 3px 3px 3px rgba(0, 0, 0, 0.4);
+
+}
+
+.noi-dung {
+  border: 2px dashed #e07b00;
+  border-radius: 8px;
+  padding: 15px 25px;
+
+}
+
+.noi-dung p {
+  text-align: justify;
+
+}
+
+strong {
+  color: #d22222;
+}
