@@ -1,1 +1,211 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Bai 20 - Hieu ung anh: CSS3 Filter &amp; Transform</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <h1>Bai 20 &mdash; Nang cap hieu ung anh</h1>
+    <p class="mo-dau">
+      Tu <code>filter: progid:DXImageTransform.Microsoft...</code> (IE cu) sang
+      chuan CSS3 <code>filter</code> / <code>transform</code>
+    </p>
 
+    <div class="khung-anh">
+      <img id="anh" src="images/hoahong.gif" alt="Hoa hong" />
+      <p class="chu-nghe-thuat">Special For You</p>
+    </div>
+
+    <div class="thanh-nut" id="thanhNut">
+      <button data-hieu-ung="gray" class="chon">Gray</button>
+      <button data-hieu-ung="xray">Xray</button>
+      <button data-hieu-ung="invert">Invert</button>
+      <button data-hieu-ung="flipH">Flip H</button>
+      <button data-hieu-ung="flipV">FlipV</button>
+      <button data-hieu-ung="glow">Glow</button>
+      <button data-hieu-ung="shadow">Shadow</button>
+      <button data-hieu-ung="boldShadow">Bold Shadow</button>
+      <button data-hieu-ung="dropShadow">DropShadow</button>
+      <button data-hieu-ung="blur">Blur</button>
+      <button data-hieu-ung="wave">Wave</button>
+      <button data-hieu-ung="mask">Mask</button>
+      <button data-hieu-ung="alpha">Alpha</button>
+    </div>
+
+    <p class="chi-dan" id="chiDan"></p>
+
+    <svg class="svg-nghia" aria-hidden="true">
+      <filter id="lenSong">
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.012 0.035"
+          numOctaves="2"
+          seed="7"
+          result="noise"
+        >
+          <animate
+            attributeName="baseFrequency"
+            dur="9s"
+            values="0.012 0.035;0.028 0.012;0.012 0.035"
+            repeatCount="indefinite"
+          />
+        </feTurbulence>
+        <feDisplacementMap
+          in="SourceGraphic"
+          in2="noise"
+          scale="26"
+          xChannelSelector="R"
+          yChannelSelector="G"
+        />
+      </filter>
+    </svg>
+
+    <script>
+      var TRONG = "drop-shadow(0 0 0 rgba(0,0,0,0))";
+
+      // Moi hieu ung dung chung mot danh sach ham theo thu tu co dinh
+      // de trinh duyet noi chuyen (transition) tron tru giua hai hieu ung.
+      function fx(o) {
+        var b = (o || {}).bien || {};
+        return (
+          "grayscale(" +
+          (b.xam || 0) +
+          ") sepia(" +
+          (b.nau || 0) +
+          ") invert(" +
+          (b.dao || 0) +
+          ")" +
+          " blur(" +
+          (b.mo || 0) +
+          "px) " +
+          (b.b1 || TRONG) +
+          " " +
+          (b.b2 || TRONG) +
+          " " +
+          (b.b3 || TRONG)
+        );
+      }
+
+      var TRUNG_TINH = {
+        filter: fx(),
+        transform: "none",
+        opacity: "1",
+        mask: "none",
+      };
+
+      var hieuUng = {
+        gray: {
+          ie: "progid:DXImageTransform.Microsoft.Gray()",
+          css3: "filter: grayscale(1)",
+          filter: fx({ bien: { xam: 1 } }),
+        },
+        xray: {
+          ie: "progid:DXImageTransform.Microsoft.XRay()",
+          css3: "filter: grayscale(1) invert(1)",
+          filter: fx({ bien: { xam: 1, dao: 1 } }),
+        },
+        invert: {
+          ie: "progid:DXImageTransform.Microsoft.BasicImage(mirror=0)",
+          css3: "filter: invert(1)",
+          filter: fx({ bien: { dao: 1 } }),
+        },
+        flipH: {
+          ie: "progid:DXImageTransform.Microsoft.BasicImage(rotation=2)",
+          css3: "transform: scaleX(-1)",
+          transform: "scaleX(-1)",
+        },
+        flipV: {
+          ie: "progid:DXImageTransform.Microsoft.BasicImage(rotation=3)",
+          css3: "transform: scaleY(-1)",
+          transform: "scaleY(-1)",
+        },
+        glow: {
+          ie: "progid:DXImageTransform.Microsoft.Glow(color=#FFD54F,strength=15)",
+          css3: "filter: drop-shadow(0 0 9px #ffd54f) drop-shadow(0 0 26px #ffb300)",
+          filter: fx({
+            bien: {
+              b1: "drop-shadow(0 0 9px #ffd54f)",
+              b2: "drop-shadow(0 0 26px #ffb300)",
+            },
+          }),
+        },
+        shadow: {
+          ie: "progid:DXImageTransform.Microsoft.Shadow(color=#000000,direction=135,strength=10)",
+          css3: "filter: drop-shadow(10px 10px 8px rgba(0,0,0,.85))",
+          filter: fx({
+            bien: { b1: "drop-shadow(10px 10px 8px rgba(0,0,0,.85))" },
+          }),
+        },
+        boldShadow: {
+          ie: "progid:DXImageTransform.Microsoft.Shadow(color=#000000,direction=135,strength=25)",
+          css3: "filter: drop-shadow(18px 18px 0 rgba(0,0,0,.95)) drop-shadow(0 0 34px rgba(255,255,255,.28))",
+          filter: fx({
+            bien: {
+              b1: "drop-shadow(18px 18px 0 rgba(0,0,0,.95))",
+              b2: "drop-shadow(0 0 34px rgba(255,255,255,.28))",
+            },
+          }),
+        },
+        dropShadow: {
+          ie: "progid:DXImageTransform.Microsoft.DropShadow(color=#4A90D9,offx=6,offy=6)",
+          css3: "filter: drop-shadow(6px 6px 4px rgba(74,144,217,.95))",
+          filter: fx({
+            bien: { b1: "drop-shadow(6px 6px 4px rgba(74,144,217,.95))" },
+          }),
+        },
+        blur: {
+          ie: "progid:DXImageTransform.Microsoft.Blur(PixelRadius=6)",
+          css3: "filter: blur(5px)",
+          filter: fx({ bien: { mo: 5 } }),
+        },
+        wave: {
+          ie: "progid:DXImageTransform.Microsoft.Wave(strength=60,freq=8)",
+          css3: "filter: url(#lenSong)  (SVG feTurbulence + feDisplacementMap)",
+          filter: "url(#lenSong)",
+        },
+        mask: {
+          ie: "progid:DXImageTransform.Microsoft.MaskFilter(src=mask.gif)",
+          css3: "mask-image: radial-gradient(circle at 50% 45%, #000 35%, transparent 78%)",
+          mask: "radial-gradient(circle at 50% 45%, #000 35%, transparent 78%)",
+        },
+        alpha: {
+          ie: "progid:DXImageTransform.Microsoft.Alpha(opacity=30)",
+          css3: "opacity: .3",
+          opacity: "0.3",
+        },
+      };
+
+      var anh = document.getElementById("anh");
+      var chiDan = document.getElementById("chiDan");
+      var cacNut = document.querySelectorAll("#thanhNut button");
+
+      function apDung(ma) {
+        var e = Object.assign({}, TRUNG_TINH, hieuUng[ma]);
+        anh.style.filter = e.filter;
+        anh.style.transform = e.transform;
+        anh.style.opacity = e.opacity;
+        anh.style.webkitMaskImage = e.mask;
+        anh.style.maskImage = e.mask;
+        chiDan.innerHTML =
+          "<b>" +
+          ma +
+          "</b> &nbsp;|&nbsp; IE cu: " +
+          e.ie +
+          " &nbsp;&rarr;&nbsp; CSS3: " +
+          e.css3;
+      }
+
+      for (var i = 0; i < cacNut.length; i++) {
+        cacNut[i].addEventListener("click", function () {
+          for (var j = 0; j < cacNut.length; j++)
+            cacNut[j].classList.remove("chon");
+          this.classList.add("chon");
+          apDung(this.dataset.hieuUng);
+        });
+      }
+
+      apDung("gray");
+    </script>
+  </body>
+</html>
