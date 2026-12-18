@@ -1,1 +1,57 @@
+<!doctype html>
 
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bài 22 - Chế độ Tối / Sáng</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="toi">
+    <div class="khung">
+      <header class="thanh-dau">
+        <h1>Chế độ Tối / Sáng</h1>
+        <button
+          type="button"
+          class="cong-gat"
+          id="gat"
+          aria-pressed="true"
+          aria-label="Chuyển chế độ Tối / Sáng"
+        >
+          <span class="cham"></span>
+        </button>
+      </header>
+
+      <ul class="dan-sach">
+        <li class="the">
+          <h2>Biến CSS (CSS Variables)</h2>
+          <p>
+            Toàn bộ màu sắc được khai báo trong <code>:root</code> và ghi đè
+            bằng class <code>.toi</code>.
+          </p>
+        </li>
+        <li class="the">
+          <h2>Chuyển đổi bằng JavaScript</h2>
+          <p>
+            Nút gạt thêm/bỏ class <code>.toi</code> trên
+            <code>&lt;body&gt;</code> — mọi thành phần tự đổi màu.
+          </p>
+        </li>
+        <li class="the">
+          <h2>Chuyển màu mượt</h2>
+          <p>
+            Dùng <code>transition</code> để màu nền và chữ chuyển dần, không bị
+            giật.
+          </p>
+        </li>
+      </ul>
+
+      <p class="ghi-chu" id="mo-ta">
+        Đây là giao diện ở chế độ TỐI (đang bật).
+      </p>
+    </div>
+
+    <script src="js/script.js"></script>
+  </body>
+
+</html>
