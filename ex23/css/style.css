@@ -1,1 +1,108 @@
+:root {
+  --radius: 12px;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  --overlay-dark: rgba(0, 0, 0, 0.75);
+  --card-radius: 16px;
+  --text-main: #1f2937;
+  --text-title: #111827;
+  --text-muted: #6b7280;
+}
 
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #ffffff;
+  color: var(--text-main);
+}
+
+.thu-vien {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+  border-radius: var(--card-radius);
+  background: linear-gradient(180deg, #eef4fb 0%, #ffffff 60%);
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  text-align: center;
+  color: var(--text-title);
+}
+
+.huong-dan {
+  margin: 0 0 22px;
+  font-size: 13px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.luoi-anh {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.o-anh {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.o-anh img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.o-anh:hover img {
+  transform: scale(1.12);
+}
+
+.lop-phu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 34px 12px 10px;
+  background: linear-gradient(transparent, var(--overlay-dark));
+}
+
+.chu-thich {
+  font-size: 13px;
+  color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 12px;
+  }
+  .thu-vien {
+    padding: 16px;
+  }
+  .luoi-anh {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 22px;
+  }
+  .luoi-anh {
+    grid-template-columns: 1fr;
+  }
+}
