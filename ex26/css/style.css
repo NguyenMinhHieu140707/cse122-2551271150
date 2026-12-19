@@ -1,10 +1,7 @@
-/* Bootstrap 6 khai báo color-scheme: light dark nên trang đổi theo nền tối của hệ điều hành,
-   làm lệch so với ảnh thiết kế 1280px của đề. */
+
 :root {
   color-scheme: light;
 }
-
-/* Khống chế bề rộng biểu mẫu theo đề bài, .mx-auto căn giữa trong .container. */
 .club-card {
   max-width: 720px;
 }
