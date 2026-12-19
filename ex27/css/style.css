@@ -1,0 +1,7 @@
+:root {
+  color-scheme: light;
+}
+.card-img-top {
+  height: 175px;
+  object-fit: cover;
+}

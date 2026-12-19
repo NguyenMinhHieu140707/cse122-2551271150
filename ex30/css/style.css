@@ -1,0 +1,10 @@
+:root {
+  color-scheme: light;
+}
+.sidebar {
+  width: 230px;
+}
+
+.progress {
+  --bs-progress-height: 6px;
+}

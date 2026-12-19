@@ -1,0 +1,7 @@
+:root {
+  color-scheme: light;
+}
+
+body.bg-1 > .container {
+  padding-block: 1.5rem;
+}
