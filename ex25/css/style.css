@@ -1,0 +1,10 @@
+/* Bootstrap 6 khai báo color-scheme: light dark nên trang đổi theo hệ điều hành;
+   khi đó Hero .bg-white thành chữ trắng trên nền trắng. */
+:root {
+  color-scheme: light;
+}
+
+.card-img-top {
+  height: 180px;
+  object-fit: cover;
+}
